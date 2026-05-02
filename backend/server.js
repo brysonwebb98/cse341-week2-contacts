@@ -19,8 +19,8 @@ app.use("/contacts", contactRoutes);
 
 initDb((err, db) => {
     if (err) {
-        console.error(err);
-        process.exit();
+        console.error("DB connection failed:", err.message);
+        process.exit(1);
     }
 
     app.listen(PORT, () => {
