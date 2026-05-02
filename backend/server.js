@@ -1,0 +1,31 @@
+require("dotenv").config();
+
+const { initDb } = require("./DB/connection.js");
+
+const express = require("express");
+const app = express();
+const PORT = 8080;
+
+const professionalRoutes = require("./routes/professional");
+const contactRoutes = require("./routes/contact");
+
+app.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    next();
+});
+
+app.use("/professional", professionalRoutes);
+app.use("/contacts", contactRoutes);
+
+initDb((err, db) => {
+    if (err) {
+        console.error(err);
+        process.exit();
+    }
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+
+})
+
