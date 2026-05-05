@@ -1,5 +1,33 @@
+### GETTING ALL CONTACTS
 GET http://localhost:8080/contacts
+
+### GETTING CONTACT BY ID
+
+GET http://localhost:8080/contacts?id=2
+
+### CREATE CONTACT
+# @name createContact
+POST http://localhost:8080/contacts
+Content-Type: application/json
+
+{
+    "firstName": "Test",
+    "lastName": "User",
+    "email": "test@email.com",
+    "favoriteColor": "Blue",
+    "birthday": "2000-01-01"
+}
+
+### UPDATING THE SAME CONTACT
+PUT http://localhost:8080/contacts/{{createContact.response.body.id}}
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "favoriteColor": "Green"
+}
 
 ###
 
-GET http://localhost:8080/contacts?id=1
+### DELETE SAME CONTACT
+DELETE http://localhost:8080/contacts/{{createContact.response.body.id}}
