@@ -1,30 +1,40 @@
 const { ObjectId } = require("mongodb");
 const { getDb } = require("../DB/connection");
 
+// GET REQUEST
 const getContactData = async (req, res) => {
     try {
         const db = getDb();
 
-        if (req.query.id) {
-            const id = parseInt(req.query.id);
-
-            const result = await db
-                .collection("contacts")
-                .findOne({ _id: id});
-
-            return res.json(result);
-        }
-
         const result = await db
             .collection("contacts")
             .find()
-            .toArray()
+            .toArray();
+
+        return res.json(result);
+    
+    } catch (err) {
+        res.status(500).json({message: err.message});
+    }
+};
+
+const getContactById = async (req, res) => {
+    try {
+        const db = getDb();
+
+        const id = req.params.id;
+
+        const result = await db
+            .collection("contacts")
+            .findOne({_id: new ObjectId(id)});
 
         res.json(result);
     } catch (err) {
         res.status(500).json({message: err.message});
     }
-};
+}
+
+
 
 // CREATING THE CONTACT
 const createContact = async (req, res) => {
@@ -48,6 +58,7 @@ const createContact = async (req, res) => {
     }
 }
 
+// PUT REQUEST
 const updateContact = async(req, res) => {
     try {
         const db = getDb();
@@ -65,6 +76,7 @@ const updateContact = async(req, res) => {
     }
 }
 
+// DELETE REQUEST
 const deleteContact = async(req, res) => {
     try {
         const db = getDb();
@@ -82,4 +94,4 @@ const deleteContact = async(req, res) => {
     }
 }
 
-module.exports = { getContactData, createContact, updateContact, deleteContact };
+module.exports = { getContactData, getContactById, createContact, updateContact, deleteContact };

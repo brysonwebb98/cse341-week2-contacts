@@ -2,7 +2,6 @@
 GET http://localhost:8080/contacts
 
 ### GETTING CONTACT BY ID
-
 GET http://localhost:8080/contacts?id=2
 
 ### CREATE CONTACT
