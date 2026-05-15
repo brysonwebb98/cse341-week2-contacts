@@ -15,6 +15,7 @@ const PORT = process.env.PORT || 8080;
 const professionalRoutes = require("./routes/professional");
 const contactRoutes = require("./routes/contact");
 
+
 app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     next();

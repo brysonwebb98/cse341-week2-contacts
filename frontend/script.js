@@ -61,4 +61,24 @@ function displayGitHubLink(data) {
   githubLink.href = data.githubLink.link;
 }
 
+document.getElementById("updateForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const id = document.getElementById("id").value;
+
+  await fetch(`https://cse341-week2-contacts.onrender.com/contacts/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      firstName: document.getElementById("firstName").value,
+      lastName: document.getElementById("lastName").value,
+      email: document.getElementById("email").value,
+      favoriteColor: document.getElementById("favoriteColor").value,
+      birthday: document.getElementById("birthday").value
+    })
+  });
+});
+
 getData();
