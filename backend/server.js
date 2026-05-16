@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./swagger.json');
 
@@ -8,6 +9,7 @@ const express = require("express");
 const app = express();
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+app.use(express.static(path.join(__dirname, "../frontend")));
 app.use(express.json());
 
 const PORT = process.env.PORT || 8080;
@@ -21,7 +23,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// app.use("/professional", professionalRoutes);
+app.use("/professional", professionalRoutes);
 app.use("/contacts", contactRoutes);
 
 initDb((err, db) => {

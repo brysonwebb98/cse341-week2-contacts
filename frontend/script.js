@@ -61,12 +61,15 @@ function displayGitHubLink(data) {
   githubLink.href = data.githubLink.link;
 }
 
-document.getElementById("updateForm").addEventListener("submit", async function(event) {
+const updateForm = document.getElementById("updateForm");
+
+if (updateForm) {
+  updateForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const id = document.getElementById("id").value;
 
-  await fetch(`https://cse341-week2-contacts.onrender.com/contacts/${id}`, {
+  await fetch(`/contacts/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json"
@@ -79,6 +82,10 @@ document.getElementById("updateForm").addEventListener("submit", async function(
       birthday: document.getElementById("birthday").value
     })
   });
+
+  alert("Contact updated!");
 });
+}
+ 
 
 getData();
