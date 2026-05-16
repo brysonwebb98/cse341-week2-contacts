@@ -88,4 +88,6 @@ if (updateForm) {
 }
  
 
-getData();
+if (document.getElementById("professionalName")) {
+  getData();
+}
